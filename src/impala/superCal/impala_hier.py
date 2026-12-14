@@ -231,7 +231,7 @@ def calibHier(setup):
                 theta0[0],
                 Sigma0[0],
                 setup.ntheta[i],
-            )[:,None,:]
+            )[:, None, :]
         else:
             theta[i][0] = setup.chol_sample_nper_constraints(
                 theta0[0],
