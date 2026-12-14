@@ -226,11 +226,18 @@ def calibHier(setup):
     marg_lik_cov_curr = [None] * setup.nexp
 
     for i in range(setup.nexp):
-        theta[i][0] = setup.chol_sample_nper_constraints(
-            theta0[0],
-            Sigma0[0],
-            setup.ntheta[i],
-        )
+        if setup.ntheta[i] == 1:
+            theta[i][0] = setup.chol_sample_nper_constraints(
+                theta0[0],
+                Sigma0[0],
+                setup.ntheta[i],
+            )[:, None, :]
+        else:
+            theta[i][0] = setup.chol_sample_nper_constraints(
+                theta0[0],
+                Sigma0[0],
+                setup.ntheta[i],
+            )
         pred_curr[i] = setup.models[i].eval(
             tran_unif(
                 theta[i][0].reshape(setup.ntemps * setup.ntheta[i], setup.p),
